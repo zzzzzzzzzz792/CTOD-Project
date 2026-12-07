@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132336">
+  <meta name="description" content="CTOD: Enhancing Tiny Object Detection in Image Compression via Detector-Guided High-Frequency Recovery. AAAI 2027. Hao Sun, Peiyao Guo, Ming Lu, Yu Liu, and Zhan Ma.">
+  <meta property="og:title" content="CTOD · Detector-Guided High-Frequency Recovery">
+  <meta property="og:description" content="Preserving tiny objects under image compression. A training-only supervision framework with no additional inference overhead.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/pipeline.png">
+  <title>CTOD · AAAI 2027</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="CTOD home"><span class="brand-symbol" aria-hidden="true"></span>CTOD</a>
+      <nav aria-label="Main navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top" aria-labelledby="paper-title">
+      <div class="shell hero-inner">
+        <p class="venue"><span class="venue-dot" aria-hidden="true"></span>AAAI 2027</p>
+        <p class="project-name">CTOD</p>
+        <h1 id="paper-title"><span>Enhancing Tiny Object Detection</span> <span>in Image Compression via</span> <span class="title-accent">Detector-Guided High-Frequency Recovery</span></h1>
+        <ul class="authors" aria-label="Authors">
+          <li>Hao Sun</li>
+          <li>Peiyao Guo</li>
+          <li>Ming Lu</li>
+          <li>Yu Liu</li>
+          <li>Zhan Ma</li>
+        </ul>
+        <div class="resource-links">
+          <a class="action paper-link" href="paper/CTOD_AAAI_2027.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>
+            Paper
+          </a>
+          <a class="action code-link" href="https://github.com/NJUVISION/CTOD" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="github-icon"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1a2.5 2.5 0 0 1 .8-1.6c-2.6-.3-5.4-1.3-5.4-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.4 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8z"/></svg>
+            Code <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="citation-link" href="#citation">Cite this work <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-description">Preserving the structures and feature responses of tiny objects,<br class="desktop-break"> with no additional inference-time overhead.</p>
+      </div>
+    </section>
+
+    <div class="shell featured">
+      <figure class="figure framework-figure">
+        <a class="figure-preview" href="assets/pipeline.png" data-figure="Framework" aria-label="Enlarge the CTOD framework">
+          <img src="assets/pipeline.png" width="2100" height="763" alt="CTOD framework: frozen encoder and decoder with trainable adapters, a frozen detector, and training-only ORE, AGG, and OAD-Gate supervision." fetchpriority="high">
+          <span class="zoom-hint" aria-hidden="true">↗</span>
+        </a>
+        <figcaption><strong>Framework.</strong> CTOD guides codec adaptation with object-aware detector supervision. The base codec and detector remain frozen; auxiliary supervision is removed at inference.</figcaption>
+      </figure>
+      <dl class="summary" aria-label="Key results">
+        <div><dt>Bitrate savings (up to)</dt><dd>54.54<span>%</span></dd></div>
+        <div><dt>BD-mAP gain (up to)</dt><dd>+3.62<span>%</span></dd></div>
+        <div><dt>Extra inference overhead</dt><dd>0</dd></div>
+        <div><dt>Datasets × base codecs</dt><dd>3<span>×</span>3</dd></div>
+      </dl>
+      <p class="summary-note">BD metrics are relative to each base codec and averaged over AI-TOD, AI-TODv2, and VisDrone. The largest gains are achieved with ELIC.</p>
+    </div>
+
+    <section class="section abstract" id="abstract" aria-labelledby="abstract-title">
+      <div class="shell reading-column">
+        <div class="section-heading"><p class="eyebrow">The challenge</p><h2 id="abstract-title">Tiny objects. Limited bandwidth.</h2></div>
+        <div class="abstract-text">
+          <p>Tiny object detection is essential for remote sensing surveillance, yet the limited downlink bandwidth of UAV and satellite platforms often requires aggressive image compression. Under such conditions, the fragile textures, local structures, and object-background boundaries of few-pixel objects can be severely degraded, causing them to be overwhelmed by cluttered backgrounds and substantially reducing detection accuracy.</p>
+          <p>We propose a detector-guided recovery framework for <strong>Compressed Tiny Object Detection (CTOD)</strong>. Object-Aware Reconstruction Enhancement (ORE) introduces dense foreground supervision to preserve object structures and boundaries. Adversarial Gradient Guidance (AGG) applies task-loss-driven perturbations to reinforce feature responses weakened by compression. The Object-Aware Degradation Gate (OAD-Gate) adjusts both signals according to the degradation of individual objects, focusing optimization on severely damaged targets. Experiments on three aerial-image benchmarks and multiple base codecs show improved rate-detection performance without additional inference-time overhead.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Method</p><h2 id="method-title">Supervise where compression hurts.</h2><p>Three complementary signals guide the codec to preserve compression-sensitive objects.</p></div>
+        <div class="method-grid">
+          <article class="method-card ore">
+            <div class="module-heading"><span class="module-index">01</span><span class="module-label">ORE</span></div>
+            <h3>Preserve object structures</h3>
+            <p>Object-Aware Reconstruction Enhancement uses a lightweight 1 × 1 foreground prediction head on shallow FPN features. Dense supervision helps preserve object boundaries and foreground-background separation.</p>
+          </article>
+          <article class="method-card agg">
+            <div class="module-heading"><span class="module-index">02</span><span class="module-label">AGG</span></div>
+            <h3>Strengthen feature responses</h3>
+            <p>Adversarial Gradient Guidance constructs perturbations from the frozen detector’s task-loss gradients. The resulting supervision encourages codec adapters to preserve features needed for classification and localization.</p>
+          </article>
+          <article class="method-card gate">
+            <div class="module-heading"><span class="module-index">03</span><span class="module-label">OAD-Gate</span></div>
+            <h3>Focus on degraded objects</h3>
+            <p>The Object-Aware Degradation Gate measures the loss of positive detector candidates after compression. It combines this signal with object size to adapt both ORE and AGG supervision.</p>
+          </article>
+        </div>
+        <div class="inference-note"><span class="note-icon" aria-hidden="true">↳</span><p><strong>Training-only guidance.</strong> After adaptation, ORE, AGG, and OAD-Gate are discarded. Inference uses the adapted codec and the frozen detector, with the same computation as Adapt-ICMH.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Results</p><h2 id="results-title">Better detection at lower bitrates.</h2><p>Rate-detection comparisons across AI-TOD, AI-TODv2, and VisDrone with TIC, MBT, and ELIC as base codecs.</p></div>
+        <figure class="figure results-figure">
+          <a class="figure-preview" href="assets/results.png" data-figure="Rate-detection results" aria-label="Enlarge the rate-detection results">
+            <img src="assets/results.png" width="2117" height="1359" alt="Nine rate-detection plots comparing CTOD with base codecs, full fine-tuning, JPEG, TransTIC, S2CoT, MPA, and Adapt-ICMH. Rows show TIC, MBT, and ELIC; columns show AI-TOD, AI-TODv2, and VisDrone." loading="lazy" decoding="async">
+            <span class="zoom-hint" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><strong>Rate-detection performance.</strong> CTOD improves the trade-off across all three benchmarks and base codecs. The AGG and ORE ablations show the contribution of each supervisory signal.</figcaption>
+        </figure>
+        <div class="result-matrix">
+          <div class="matrix-heading">
+            <div><h3>Quantitative comparison</h3><p>BD metrics relative to the selected base codec.</p></div>
+            <div class="codec-switch" role="group" aria-label="Select base codec" hidden>
+              <button type="button" data-codec="TIC" aria-pressed="true">TIC</button>
+              <button type="button" data-codec="MBT" aria-pressed="false">MBT</button>
+              <button type="button" data-codec="ELIC" aria-pressed="false">ELIC</button>
+            </div>
+          </div>
+          <p class="sr-only" id="table-status" role="status" aria-live="polite">TIC base codec selected.</p>
+          <div class="table-scroll" role="region" aria-label="Quantitative results; scroll horizontally on small screens" tabindex="0">
+            <table>
+              <caption class="sr-only" id="results-caption">TIC results averaged over AI-TOD, AI-TODv2, and VisDrone.</caption>
+              <thead><tr><th scope="col">Method</th><th scope="col">BD-Rate (%) <span aria-label="lower is better">↓</span></th><th scope="col">BD-mAP (%) <span aria-label="higher is better">↑</span></th><th scope="col">Trainable params. (M)</th><th scope="col">Encoder GMACs</th></tr></thead>
+              <tbody id="results-body">
+                <tr><th scope="row">Full fine-tuning</th><td>−52.875%</td><td>+3.207</td><td>7.5107</td><td>8.44</td></tr>
+                <tr><th scope="row">JPEG</th><td>+68.643%</td><td>−4.279</td><td>0</td><td>—</td></tr>
+                <tr><th scope="row">TransTIC</th><td>−10.843%</td><td>+0.614</td><td>1.6200</td><td>20.65</td></tr>
+                <tr><th scope="row">S2CoT</th><td>−17.389%</td><td>+1.061</td><td>0.4127</td><td>9.83</td></tr>
+                <tr><th scope="row">MPA</th><td>−27.511%</td><td>+1.467</td><td>3.1238</td><td>9.05</td></tr>
+                <tr><th scope="row">Adapt-ICMH</th><td>−38.156%</td><td>+2.474</td><td>0.2872</td><td>9.42</td></tr>
+                <tr class="ours"><th scope="row">CTOD <span>Ours</span></th><td>−49.331%</td><td>+3.370</td><td>0.2877</td><td>9.42</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Averaged over three datasets. Lower BD-Rate and higher BD-mAP are better. Inference complexity matches Adapt-ICMH; the extra ORE parameters are used only during training.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="visuals" aria-labelledby="visuals-title">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">A closer look</p><h2 id="visuals-title">Keep the small details that matter.</h2><p>Object-aware guidance preserves feature saliency and directs bits toward compression-sensitive targets.</p></div>
+        <div class="visual-grid">
+          <figure class="figure">
+            <div class="visual-title"><span class="small-marker marker-blue" aria-hidden="true"></span><h3>Stronger feature saliency</h3></div>
+            <a class="figure-preview" href="assets/feature-saliency.png" data-figure="Feature saliency" aria-label="Enlarge the feature saliency comparison">
+              <img src="assets/feature-saliency.png" width="1055" height="550" alt="Ground-truth images and P3 PCA feature responses for uncompressed images, Adapt-ICMH, and CTOD. Darker responses indicate greater saliency." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>At 0.05 bpp, CTOD preserves stronger tiny-object responses and clearer separation from the background. Darker colors indicate stronger feature responses.</figcaption>
+          </figure>
+          <figure class="figure bit-figure">
+            <div class="visual-title"><span class="small-marker marker-teal" aria-hidden="true"></span><h3>Object-aware bit allocation</h3></div>
+            <a class="figure-preview" href="assets/bit-allocation.png" data-figure="Object-aware bit allocation" aria-label="Enlarge the bit allocation comparison">
+              <img src="assets/bit-allocation.png" width="1055" height="355" alt="Ground-truth image, uniform-supervision bit allocation, and OAD-Gate-supervision bit allocation. The gate directs more bits to compression-sensitive tiny objects." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">↗</span>
+            </a>
+            <figcaption>OAD-Gate assigns more bits to compression-sensitive tiny objects while reducing allocation to objects that remain well preserved.</figcaption>
+          </figure>
+        </div>
+        <div class="generalization-grid">
+          <div class="generalization-copy"><p class="eyebrow">Generalization</p><h3>Beyond one detector.</h3><p>Although the main experiments use Faster R-CNN, CTOD also improves rate-detection performance with a frozen YOLOX-S detector on AI-TOD.</p><p>The framework can also be applied to S2CoT and TransTIC, improving both detection and reconstruction relative to their respective baselines.</p></div>
+          <figure class="figure">
+            <a class="figure-preview" href="assets/cross-detector.png" data-figure="Cross-detector generalization" aria-label="Enlarge the YOLOX-S generalization results">
+              <img src="assets/cross-detector.png" width="1005" height="555" alt="YOLOX-S rate-detection curves on AI-TOD using TIC, showing CTOD, its AGG and ORE ablations, and competing methods." loading="lazy" decoding="async">
+              <span class="zoom-hint" aria-hidden="true">↗</span>
+            </a>
+            <figcaption><strong>Cross-detector generalization.</strong> YOLOX-S on AI-TOD with TIC as the base codec.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation" id="citation" aria-labelledby="citation-title">
+      <div class="shell">
+        <div class="section-heading citation-heading"><div><p class="eyebrow">Citation</p><h2 id="citation-title">BibTeX</h2></div><button class="action copy-button" type="button" id="copy-citation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy BibTeX</span></button></div>
+        <pre><code id="bibtex">@inproceedings{sun2027ctod,
+  title     = {Enhancing Tiny Object Detection in Image Compression via
+               Detector-Guided High-Frequency Recovery},
+  author    = {Sun, Hao and Guo, Peiyao and Lu, Ming and Liu, Yu and Ma, Zhan},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><p><strong>CTOD</strong><span class="footer-divider" aria-hidden="true">/</span>AAAI 2027</p><a href="https://github.com/NJUVISION/CTOD" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a></div></footer>
+
+  <dialog class="figure-dialog" id="figure-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><h2 id="dialog-title">Figure preview</h2><button type="button" class="close-figure" aria-label="Close figure preview">Close <span aria-hidden="true">×</span></button></div>
+    <div class="dialog-image"><img id="dialog-image" alt=""></div>
+    <p class="dialog-caption" id="dialog-caption"></p>
+  </dialog>
+</body>
+</html>
