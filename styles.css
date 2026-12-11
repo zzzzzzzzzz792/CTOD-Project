@@ -56,8 +56,6 @@ h1 > span { display: block; }
 .resource-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.55rem; }
 .action { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid transparent; border-radius: .45rem; font-weight: 650; font-size: .92rem; text-decoration: none; transition: background .15s, transform .15s; }
 .action:hover { transform: translateY(-1px); }
-.paper-link { color: #1b3d57; background: #f3f9fc; }
-.paper-link:hover { background: #d9ecf5; }
 .code-link { border-color: #6a8a9e; color: #f8fbff; background: rgb(20 40 58 / 48%); }
 .code-link:hover { background: rgb(138 190 216 / 16%); }
 .github-icon { fill: currentColor; stroke: none; }
